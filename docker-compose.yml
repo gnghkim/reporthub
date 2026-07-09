@@ -1,0 +1,18 @@
+# 사전 준비: docker network create web  (Caddy 리버스 프록시와 공유하는 외부 네트워크)
+# 외부 포트를 열지 않고 Caddy(/opt/caddy)가 web 네트워크를 통해 reporthub:3000으로 프록시함
+services:
+  reporthub:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    networks:
+      - web
+    restart: unless-stopped
+
+networks:
+  web:
+    external: true
