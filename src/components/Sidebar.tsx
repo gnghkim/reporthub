@@ -46,7 +46,7 @@ export default function Sidebar({ reports }: { reports: NavReport[] }) {
         type="button"
         aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
         onClick={() => setOpen(!open)}
-        className="fixed left-3 top-3 z-50 rounded-md border border-gray-200 bg-white/90 p-2 text-gray-600 shadow-sm backdrop-blur hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900/90 dark:text-gray-300 dark:hover:bg-gray-800"
+        className="fixed left-3 top-3 z-50 rounded-md border border-gray-200 bg-white/90 p-2 text-gray-600 shadow-sm backdrop-blur hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-900/90 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:ring-offset-gray-950 lg:hidden"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           {open ? (
@@ -66,18 +66,18 @@ export default function Sidebar({ reports }: { reports: NavReport[] }) {
 
       {open && (
         <div
-          className="fixed inset-0 z-30 bg-black/30"
+          className="fixed inset-0 z-30 bg-black/30 lg:hidden"
           onClick={() => setOpen(false)}
           aria-hidden
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-gray-200 bg-white transition-transform duration-200 dark:border-gray-800 dark:bg-gray-950 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-gray-200 bg-white transition-transform duration-200 dark:border-gray-800 dark:bg-gray-950 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="border-b border-gray-100 px-4 pb-3 pt-14 dark:border-gray-800">
+        <div className="border-b border-gray-100 px-4 pb-3 pt-14 dark:border-gray-800 lg:pt-6">
           <Link
             href="/"
             onClick={() => setOpen(false)}
@@ -90,7 +90,8 @@ export default function Sidebar({ reports }: { reports: NavReport[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="제목·태그·분류 검색"
-            className="mt-3 w-full rounded border border-gray-300 px-3 py-1.5 text-sm outline-none focus:border-blue-500 dark:border-gray-600 dark:bg-gray-900"
+            aria-label="리포트 목록 필터"
+            className="mt-3 w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:focus:ring-blue-950"
           />
         </div>
 

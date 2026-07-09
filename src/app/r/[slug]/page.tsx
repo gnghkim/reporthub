@@ -29,7 +29,7 @@ export default async function ReportPage({ params, searchParams }: Props) {
 
   if (!unlocked) {
     return (
-      <div className="flex flex-1 items-center justify-center px-6 py-12">
+      <div className="flex flex-1 items-center justify-center px-6 py-12 lg:pl-72">
         <div className="w-full max-w-sm rounded-lg border border-gray-200 p-8 text-center dark:border-gray-700">
           <div className="text-4xl">🔒</div>
           <h1 className="mt-4 text-xl font-semibold">{report.title}</h1>
@@ -44,7 +44,8 @@ export default async function ReportPage({ params, searchParams }: Props) {
               required
               autoFocus
               placeholder="비밀번호"
-              className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-gray-600 dark:bg-gray-900"
+              aria-label="리포트 비밀번호"
+              className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:focus:ring-blue-950"
             />
             {error && <p className="text-sm text-red-500">비밀번호가 올바르지 않습니다.</p>}
             <button
@@ -60,12 +61,12 @@ export default async function ReportPage({ params, searchParams }: Props) {
   }
 
   return (
-    <div className="flex h-dvh flex-col">
-      <header className="flex items-center gap-3 border-b border-gray-200 py-2.5 pl-14 pr-4 dark:border-gray-800">
+    <div className="flex h-dvh flex-col lg:ml-72">
+      <header className="flex min-h-14 items-center gap-3 border-b border-gray-200 px-4 py-2.5 pl-14 dark:border-gray-800 lg:pl-4">
         <Link href="/" className="shrink-0 text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
           ← 목록
         </Link>
-        <h1 className="truncate text-sm font-semibold">{report.title}</h1>
+        <h1 className="min-w-0 flex-1 text-sm font-semibold leading-snug sm:truncate">{report.title}</h1>
         {report.category && (
           <span className="shrink-0 rounded bg-blue-50 px-1.5 py-0.5 text-xs text-blue-700 dark:bg-blue-950 dark:text-blue-300">
             {report.category}

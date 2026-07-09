@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import ConfirmSubmitButton from "@/components/ConfirmSubmitButton";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import VisibilityPasswordFields from "@/components/VisibilityPasswordFields";
 import { isAdmin } from "@/lib/auth";
 import { listAllReports } from "@/lib/db";
 import { logout, reindexReport, removeReport, saveReport } from "./actions";
@@ -9,7 +10,7 @@ import { logout, reindexReport, removeReport, saveReport } from "./actions";
 export const dynamic = "force-dynamic";
 
 const inputCls =
-  "w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-gray-600 dark:bg-gray-900";
+  "w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:focus:ring-blue-950";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("ko-KR", {
@@ -29,8 +30,9 @@ export default async function AdminPage({
   const reports = listAllReports();
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-10">
-      <header className="mb-8 flex items-center justify-between pl-8">
+    <div className="flex w-full px-6 py-10 lg:pl-72">
+      <div className="mx-auto w-full max-w-4xl">
+      <header className="mb-8 flex items-center justify-between gap-4 pt-8 lg:pt-0">
         <div>
           <h1 className="text-2xl font-bold">관리자 대시보드</h1>
           <Link href="/" className="text-sm text-gray-400 hover:underline">
@@ -40,7 +42,7 @@ export default async function AdminPage({
         <form action={logout}>
           <button
             type="submit"
-            className="rounded border border-gray-300 px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="rounded border border-gray-300 px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:ring-offset-gray-950"
           >
             로그아웃
           </button>
@@ -79,23 +81,13 @@ export default async function AdminPage({
             <label className="mb-1 block text-sm font-medium">설명 (선택)</label>
             <textarea name="description" rows={2} className={inputCls} />
           </div>
-          <div className="flex flex-wrap items-center gap-6">
-            <label className="flex items-center gap-2 text-sm">
-              <input type="radio" name="visibility" value="public" defaultChecked /> 공개
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="radio" name="visibility" value="private" /> 비공개
-            </label>
-            <input
-              type="password"
-              name="password"
-              placeholder="비밀번호 (비공개 시 필수)"
-              className={`${inputCls} max-w-60`}
-            />
-          </div>
+          <VisibilityPasswordFields
+            passwordPlaceholder="비공개 리포트 비밀번호"
+            passwordRequiredLabel="비공개 비밀번호"
+          />
           <button
             type="submit"
-            className="rounded bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            className="rounded bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950"
           >
             업로드
           </button>
@@ -131,7 +123,7 @@ export default async function AdminPage({
                       {r.category}
                     </span>
                   )}
-                  <span className="ml-auto text-xs text-gray-400">{formatDate(r.created_at)}</span>
+                  <span className="basis-full text-xs text-gray-400 sm:ml-auto sm:basis-auto">{formatDate(r.created_at)}</span>
                 </div>
                 <p className="mt-1 font-mono text-xs text-gray-400">/r/{r.slug}</p>
                 {r.tags && (
@@ -147,13 +139,13 @@ export default async function AdminPage({
                   </div>
                 )}
 
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 dark:border-gray-800">
                   <CopyLinkButton slug={r.slug} />
                   <form action={reindexReport}>
                     <input type="hidden" name="id" value={r.id} />
                     <button
                       type="submit"
-                      className="rounded border border-gray-300 px-2 py-1 text-xs text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                      className="rounded border border-gray-300 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:ring-offset-gray-950"
                     >
                       태그 재생성
                     </button>
@@ -162,7 +154,7 @@ export default async function AdminPage({
                     <input type="hidden" name="id" value={r.id} />
                     <ConfirmSubmitButton
                       message={`"${r.title}" 리포트를 삭제할까요? 되돌릴 수 없습니다.`}
-                      className="rounded border border-red-300 px-2 py-1 text-xs text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+                      className="rounded border border-red-300 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950 dark:focus:ring-offset-gray-950"
                     >
                       삭제
                     </ConfirmSubmitButton>
@@ -226,6 +218,7 @@ export default async function AdminPage({
           </ul>
         )}
       </section>
+      </div>
     </div>
   );
 }
